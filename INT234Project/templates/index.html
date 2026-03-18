@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shoppers Intention - ML Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Online Shoppers Intention Analysis</h1>
+            <p class="subtitle">Machine Learning Model Training & Prediction Dashboard</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('data')">Data Overview</button>
+            <button class="tab-btn" onclick="showTab('train')">Train Models</button>
+            <button class="tab-btn" onclick="showTab('predict')">Make Predictions</button>
+            <button class="tab-btn" onclick="showTab('visualize')">Visualizations</button>
+            <button class="tab-btn" onclick="showTab('compare')">Compare Models</button>
+        </nav>
+
+        <!-- Data Overview Tab -->
+        <div id="data-tab" class="tab-content active">
+            <div class="card">
+                <h2>Dataset Information</h2>
+                <div id="data-info" class="loading">Loading data information...</div>
+            </div>
+        </div>
+
+        <!-- Train Models Tab -->
+        <div id="train-tab" class="tab-content">
+            <div class="card">
+                <h2>Train Machine Learning Models</h2>
+                <div class="form-group">
+                    <label for="model-select">Select Model:</label>
+                    <select id="model-select" class="form-control">
+                        <option value="logistic_regression">Logistic Regression</option>
+                        <option value="knn">K-Nearest Neighbors (KNN)</option>
+                        <option value="naive_bayes">Naive Bayes</option>
+                        <option value="decision_tree">Decision Tree</option>
+                        <option value="svm">Support Vector Machine (SVM)</option>
+                        <option value="random_forest">Random Forest</option>
+                        <option value="mlp">Multi-Layer Perceptron (MLP)</option>
+                        <option value="bagging">Bagging Classifier</option>
+                        <option value="adaboost">AdaBoost Classifier</option>
+                        <option value="linear_regression">Linear Regression</option>
+                        <option value="kmeans">K-Means Clustering</option>
+                    </select>
+                </div>
+                <div id="model-params"></div>
+                <button class="btn btn-primary" onclick="trainModel()">Train Model</button>
+                <div id="train-results" class="results"></div>
+            </div>
+        </div>
+
+        <!-- Predict Tab -->
+        <div id="predict-tab" class="tab-content">
+            <div class="card">
+                <h2>Make Predictions</h2>
+                <div class="form-group">
+                    <label for="predict-model-select">Select Trained Model:</label>
+                    <select id="predict-model-select" class="form-control">
+                        <option value="">-- Select a model --</option>
+                    </select>
+                </div>
+                <div id="feature-inputs" class="feature-inputs"></div>
+                <button class="btn btn-primary" onclick="makePrediction()">Predict</button>
+                <div id="prediction-result" class="results"></div>
+            </div>
+        </div>
+
+        <!-- Visualizations Tab -->
+        <div id="visualize-tab" class="tab-content">
+            <div class="card">
+                <h2>Data Visualizations</h2>
+                <div class="viz-buttons">
+                    <button class="btn btn-secondary" onclick="loadCorrelationHeatmap()">Correlation Heatmap</button>
+                    <button class="btn btn-secondary" onclick="loadPCAVisualization()">PCA Visualization</button>
+                </div>
+                <div id="visualization-container" class="viz-container"></div>
+            </div>
+        </div>
+
+        <!-- Compare Models Tab -->
+        <div id="compare-tab" class="tab-content">
+            <div class="card">
+                <h2>Compare All Models</h2>
+                <button class="btn btn-primary" onclick="compareAllModels()">Compare All Classification Models</button>
+                <div id="compare-results" class="results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
