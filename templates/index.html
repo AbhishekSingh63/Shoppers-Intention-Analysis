@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopper Intention Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-sun" id="theme-icon"></i>
+    </div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="fas fa-chart-pie"></i>
+                <h2>IntentionAI</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="showTab('data', this)"><i class="fas fa-database"></i> Data Overview</li>
+                <li onclick="showTab('train', this)"><i class="fas fa-cogs"></i> Train Models</li>
+                <li onclick="showTab('predict', this)"><i class="fas fa-magic"></i> Predict Intent</li>
+                <li onclick="showTab('visualizations', this)"><i class="fas fa-chart-line"></i> Visualizations</li>
+                <li onclick="showTab('compare', this)"><i class="fas fa-trophy"></i> Compare</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Shopper Intention Analysis</h1>
+                <p>Predicting purchasing behavior using advanced machine learning models.</p>
+            </header>
+            
+            <div class="content-wrapper">
+                <!-- Data Tab -->
+                <div id="data" class="tab-pane active">
+                    <div class="glass-card">
+                        <h3>Dataset Information</h3>
+                        <div id="data-stats" class="stats-grid">
+                            <div class="stat-box skeleton" style="height:120px"></div>
+                            <div class="stat-box skeleton" style="height:120px"></div>
+                            <div class="stat-box skeleton" style="height:120px"></div>
+                        </div>
+                        <h4 class="mt-4">Feature Summary</h4>
+                        <div class="table-container" id="data-columns">
+                            <div class="skeleton mt-4" style="height:200px"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Train Tab -->
+                <div id="train" class="tab-pane">
+                    <div class="glass-card">
+                        <h3>Train ML Model</h3>
+                        <div class="form-group row">
+                            <label><i class="fas fa-layer-group"></i> Select Algorithm</label>
+                            <div class="select-wrapper">
+                                <select id="model-select" onchange="updateModelParams()">
+                                    <option value="logistic_regression">Logistic Regression</option>
+                                    <option value="knn">K-Nearest Neighbors</option>
+                                    <option value="random_forest">Random Forest</option>
+                                    <option value="decision_tree">Decision Tree</option>
+                                    <option value="naive_bayes">Naive Bayes</option>
+                                    <option value="svm">Support Vector Machine (SVM)</option>
+                                    <option value="mlp">Neural Network (MLP)</option>
+                                    <option value="bagging">Bagging Classifier</option>
+                                    <option value="adaboost">AdaBoost Classifier</option>
+                                    <option value="kmeans">K-Means Clustering</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="model-params" class="params-grid"></div>
+                        <button class="btn-primary mt-4" onclick="handleTrain()"><i class="fas fa-bolt"></i> Train Model</button>
+                        
+                        <div id="train-results" class="results-container hidden mt-4"></div>
+                    </div>
+                </div>
+
+                <!-- Predict Tab -->
+                <div id="predict" class="tab-pane">
+                    <div class="glass-card flex-row">
+                        <div class="predict-sidebar">
+                            <h3>Predict Outcome</h3>
+                            <div class="form-group">
+                                <label>Trained Model</label>
+                                <div class="select-wrapper">
+                                    <select id="predict-model-select">
+                                        <option value="">-- No models available --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn-primary w-100 mt-4" onclick="handlePredict()"><i class="fas fa-brain"></i> Generate Prediction</button>
+                            
+                            <div id="prediction-result" class="prediction-card hidden mt-4">
+                                <div class="pred-status"></div>
+                                <h4>Revenue Outcome</h4>
+                                <p class="pred-text"></p>
+                            </div>
+                        </div>
+                        <div class="predict-features" id="feature-inputs-container">
+                            <div class="skeleton" style="height:400px; grid-column:span 2;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualizations Tab -->
+                <div id="visualizations" class="tab-pane">
+                    <div class="glass-card">
+                        <div class="viz-header flex-between mb-4">
+                            <h3>Data Visualizations</h3>
+                            <div class="viz-controls">
+                                <button class="btn-secondary active" onclick="loadVisualization('pca', this)">PCA Map</button>
+                                <button class="btn-secondary" onclick="loadVisualization('correlation', this)">Correlation Matrix</button>
+                            </div>
+                        </div>
+                        <div class="chart-container" id="viz-container">
+                            <canvas id="mainChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compare Tab -->
+                <div id="compare" class="tab-pane">
+                    <div class="glass-card">
+                        <div class="flex-between mb-4">
+                            <h3>Model Performance Benchmark</h3>
+                            <button class="btn-primary" onclick="runComparison()"><i class="fas fa-play"></i> Run Benchmark</button>
+                        </div>
+                        <div class="chart-container mt-4" id="compare-container" style="display:none">
+                            <canvas id="compareChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
